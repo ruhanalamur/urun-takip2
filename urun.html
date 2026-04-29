@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Akýllý Ürün Takip</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  text-align: center;
+  color: white;
+}
+
+.kart {
+  background: white;
+  color: black;
+  padding: 25px;
+  margin: 80px auto;
+  width: 320px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+</style>
+
+</head>
+<body>
+
+<div class="kart">
+  <h2>?? Ürün Bilgisi</h2>
+  <p id="bilgi"></p>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const urun = params.get('urun');
+const uretim = params.get('uretim');
+const skt = params.get('skt');
+
+const bugun = new Date();
+const sktTarih = new Date(skt);
+
+const fark = Math.ceil((sktTarih - bugun) / (1000*60*60*24));
+
+let durum = "";
+let renk = "";
+
+if (fark > 5) {
+  durum = "Taze ?";
+  renk = "green";
+}
+else if (fark > 0) {
+  durum = "Yakýnda tüket ??";
+  renk = "orange";
+}
+else {
+  durum = "Tarihi geçmiþ ?
